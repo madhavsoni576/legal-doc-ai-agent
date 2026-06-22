@@ -39,3 +39,13 @@ def get_chat_history(
         )
         .all()
     )
+
+def delete_chat_history(
+    db,
+    document_id: int
+):
+    db.query(ChatHistory).filter(
+        ChatHistory.document_id == document_id
+    ).delete()
+
+    db.commit()

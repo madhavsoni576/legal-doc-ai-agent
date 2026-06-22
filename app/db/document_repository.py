@@ -150,3 +150,40 @@ def get_documents_by_user(
         )
         .all()
     )
+
+def get_document_by_hash(
+    db,
+    file_hash: str
+):
+    return (
+        db.query(Document)
+        .filter(
+            Document.file_hash == file_hash
+        )
+        .first()
+    )  
+
+def delete_document(
+    db,
+    document_id: int
+):
+    document = (
+        db.query(Document)
+        .filter(Document.id == document_id)
+        .first()
+    )
+
+    if document:
+        db.delete(document)
+        db.commit()
+
+
+def delete_document_chunks(
+    db,
+    document_id: int
+):
+    db.query(DocumentChunk).filter(
+        DocumentChunk.document_id == document_id
+    ).delete()
+
+    db.commit()

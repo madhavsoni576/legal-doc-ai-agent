@@ -1,6 +1,7 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
 
+from qdrant_client import models
 from langchain_qdrant import QdrantVectorStore
 from langchain_huggingface import HuggingFaceEmbeddings
 
@@ -54,3 +55,26 @@ vectorstore = QdrantVectorStore(
     collection_name=COLLECTION_NAME,
     embedding=embeddings
 )
+
+
+def delete_document_vectors(
+    document_id: int
+):
+    client.delete(
+        collection_name=COLLECTION_NAME,
+        points_selector=models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="metadata.document_id",
+                    match=models.MatchValue(
+                        value=document_id
+                    )
+                )
+            ]
+        )
+    )
+
+    print(
+        f"✅ Deleted vectors for document "
+        f"{document_id}"
+    )
